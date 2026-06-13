@@ -36,6 +36,18 @@ const ArticleSchema = new Schema({
     type   : Schema.Types.Number,
     default: 0
   },
+  approved      : {
+    type   : Schema.Types.Boolean,
+    default: false
+  },
+  moderated     : {
+    type   : Schema.Types.Boolean,
+    default: false
+  },
+  status        : {
+    type   : Schema.Types.String,
+    default: 'pending'
+  },
   author        : {
     type: Schema.Types.ObjectId,
     ref : 'User'
@@ -81,6 +93,9 @@ ArticleSchema.methods.toJSONFor = function (user: IUserModel) {
     createdAt     : this.createdAt,
     updatedAt     : this.updatedAt,
     tagList       : this.tagList,
+    approved      : this.approved,
+    moderated     : this.moderated,
+    status        : this.status,
     favorited     : user ? user.isFavorite(this._id) : false,
     favoritesCount: this.favoritesCount,
     author        : this.author.toProfileJSONFor(user)

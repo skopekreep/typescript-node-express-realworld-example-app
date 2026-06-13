@@ -25,6 +25,10 @@ Thumbs.db
 
 # logs
 /logs
+*.log
 
 # build
-/buid
+/build
+/dist
+/coverage
+/.vite
